@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  title       String
+  brand       String
+  style       String
+  category    String
+  description String
+  basePrice   Float
+  currency    String  @default("USD")
+  image       String
+  extraInfo   Json?
+  shippingRules Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Order {
+  id         String   @id @default(cuid())
+  stripeSessionId String?
+  shippingCountry String?
+  createdAt  DateTime @default(now())
+  items      Json
+  paid       Boolean  @default(false)
+}
+
+model WarehouseItem {
+  id        String   @id @default(cuid())
+  orderId   String?
+  productId String
+  title     String
+  brand     String
+  price     Float
+  shipping  Float
+  deliveredToWarehouseAt DateTime @default(now())
+  shippedAt DateTime?
+  shippedTo String?
+}
+
+model Shipment {
+  id String @id @default(cuid())
+  itemId String
+  address String
+  createdAt DateTime @default(now())
+}

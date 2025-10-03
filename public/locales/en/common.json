@@ -1,0 +1,13 @@
+{
+  "siteName": "LuxuryShop",
+  "shop": "Shop",
+  "cart": "Cart",
+  "warehouse": "Warehouse",
+  "checkout": "Checkout",
+  "pay": "Pay",
+  "selectCountry": "Select shipping country",
+  "shippingIncluded": "Shipping included in price",
+  "addToCart": "Add to cart",
+  "newCollections": "New Collections",
+  "explore": "Explore"
+}
